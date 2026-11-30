@@ -1,5 +1,18 @@
 [
   {
+    "handle": "RePEc:cur:wpaper:y:2026:i:3:p:1-71",
+    "number": 3,
+    "year": 2026,
+    "title": "Gender Norms and Occupational Segregation: A Spatial Analysis of the Swiss Apprenticeship Market",
+    "authors": [
+      "Andreas Kuhn"
+    ],
+    "abstract": "Women have caught up significantly with men in recent decades, but occupational choices remain stubbornly segregated by gender. One particularly popular hypothesis postulates that societal gender norms are the key factor explaining this phenomenon. I attempt to test the validity of this claim as directly as possible in this paper, using a unique combination of different data sources. Data covering the full stock of apprenticeship contracts active in the school year 2021/22 allows me to construct geographically disaggregated measures of occupational segregation, and I use local results from five national-level votes on gender-related policies to construct a measure of local gender norms. The data reveal that there is a statistically significant and practically relevant association between local gender norms and the regional extent of occupational segregation, with more progressive norms associated with less segregation. However, further analyses, carried out by leveraging two distinct identification strategies, point to a small and ultimately insignificant effect of gender norms on occupational segregation once potential confounders are taken into account.",
+    "jel": "D91, J16, J24",
+    "file_url": "https://www.everglobalnetwork.com/wpapers/ever_wp_2026_03.pdf",
+    "source_file": "RePEc/cur/wpaper/wp003.rdf"
+  },
+  {
     "handle": "RePEc:cur:wpaper:y:2026:i:2:p:1-32",
     "number": 2,
     "year": 2026,
