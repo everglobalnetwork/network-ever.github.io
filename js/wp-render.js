@@ -20,8 +20,15 @@
   }
 
   function normalizeName(name) {
-    return String(name).trim().toLowerCase().replace(/\s+/g, " ");
-  }
+  return String(name)
+    .trim()
+    .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .replace(/\s+/g, " ");
+}
 
   function fetchJSON(url) {
     return fetch(url, { cache: "no-cache" }).then(function (r) {
