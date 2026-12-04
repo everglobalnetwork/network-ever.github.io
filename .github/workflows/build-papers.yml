@@ -30,8 +30,32 @@ jobs:
       - name: Generate data/members.json from data/members.csv
         run: python3 scripts/build_members.py --csv data/members.csv --out data/members.json
 
+      - name: Generate index.html for RePec wpaper directory
+        run: |
+          python3 - <<'EOF'
+          import pathlib
+
+          folder = pathlib.Path("RePEc/cur/wpaper")
+          rdf_files = sorted(f.name for f in folder.glob("*.rdf"))
+
+          lines = [
+              "<!DOCTYPE html>",
+              "<html>",
+              "<head><title>Index of /RePEc/cur/wpaper/</title></head>",
+              "<body>",
+              "<h1>Index of /RePEc/cur/wpaper/</h1>",
+              "<ul>",
+          ]
+          for name in rdf_files:
+              lines.append(f'<li><a href="{name}">{name}</a></li>')
+          lines += ["</ul>", "</body>", "</html>"]
+
+          (folder / "index.html").write_text("\n".join(lines), encoding="utf-8")
+          print(f"index.html updated with {len(rdf_files)} file(s): {rdf_files}")
+          EOF
+
       - name: Commit updated data files (if anything changed)
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "Auto-update data/papers.json and data/members.json"
-          file_pattern: "data/papers.json data/members.json"
+          commit_message: "Auto-update papers.json, members.json and RePec index.html"
+          file_pattern: "data/papers.json data/members.json RePEc/cur/wpaper/index.html"
