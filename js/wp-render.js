@@ -181,6 +181,17 @@
   }
 
   /**
+   * Given a full name like "Simona Lorena Comi", return an alternative
+   * "first-token + last" version: "Simona Comi".
+   * Returns null when the name has no middle part (already first + last only).
+   */
+  function shortName(fullName) {
+    var parts = fullName.trim().split(/\s+/);
+    if (parts.length <= 2) return null;          // nothing to shorten
+    return parts[0] + " " + parts[parts.length - 1];
+  }
+
+  /**
    * Full list with search + sort, for research.html.
    * opts: { containerId, controlsId, papersUrl, membersUrl, onCount? }
    */
@@ -235,10 +246,19 @@
   /**
    * Pre-filtered list for one author, for member pages.
    * opts: { containerId, authorName, papersUrl, membersUrl? }
+   *
+   * Matching strategy:
+   *   1. Try the full name as given (e.g. "simona lorena comi").
+   *   2. If no papers found and the name has a middle part, also try
+   *      first-token + last (e.g. "simona comi") — handles the common case
+   *      where the members.csv uses a full middle name but .rdf files omit it.
    */
   EVERPapers.initMemberList = function (opts) {
     var container = document.getElementById(opts.containerId);
-    var targetName = normalizeName(opts.authorName);
+    var targetFull = normalizeName(opts.authorName);
+    var targetShort = shortName(opts.authorName)
+      ? normalizeName(shortName(opts.authorName))
+      : null;
 
     Promise.all([
       fetchJSON(opts.papersUrl),
@@ -247,10 +267,14 @@
       .then(function (results) {
         var papers = results[0];
         var membersMap = buildMembersMap(results[1]);
+
+        function matchesTarget(a) {
+          var n = normalizeName(a);
+          return n === targetFull || (targetShort !== null && n === targetShort);
+        }
+
         var mine = papers.filter(function (p) {
-          return (p.authors || []).some(function (a) {
-            return normalizeName(a) === targetName;
-          });
+          return (p.authors || []).some(matchesTarget);
         });
 
         if (!mine.length) {
