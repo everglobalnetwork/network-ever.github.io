@@ -24,6 +24,11 @@
     "slug": "prof-dr-stefan-c-wolter",
     "website": "https://www.skbf-csre.ch/skbf/team/stefan-wolter/"
   },
+  "stefan wolter": {
+    "url": "profile.html?id=prof-dr-stefan-c-wolter",
+    "slug": "prof-dr-stefan-c-wolter",
+    "website": "https://www.skbf-csre.ch/skbf/team/stefan-wolter/"
+  },
   "claudio schilter": {
     "url": "profile.html?id=prof-dr-claudio-schilter",
     "slug": "prof-dr-claudio-schilter",
@@ -89,6 +94,11 @@
     "slug": "prof-dr-simona-lorena-comi",
     "website": "https://www.unimib.it/simona-lorena-comi"
   },
+  "simona comi": {
+    "url": "profile.html?id=prof-dr-simona-lorena-comi",
+    "slug": "prof-dr-simona-lorena-comi",
+    "website": "https://www.unimib.it/simona-lorena-comi"
+  },
   "jesper eriksen": {
     "url": "profile.html?id=prof-dr-jesper-eriksen",
     "slug": "prof-dr-jesper-eriksen",
@@ -105,6 +115,11 @@
     "website": "https://sites.google.com/site/pierrecahuc/"
   },
   "shaun m. dougherty": {
+    "url": "profile.html?id=prof-shaun-m-dougherty",
+    "slug": "prof-shaun-m-dougherty",
+    "website": "shaunmdougherty.com"
+  },
+  "shaun dougherty": {
     "url": "profile.html?id=prof-shaun-m-dougherty",
     "slug": "prof-shaun-m-dougherty",
     "website": "shaunmdougherty.com"
