@@ -10,6 +10,11 @@ no academic titles) to { "url": "...", "slug": "..." }.
 papers.js looks up authors from papers.json (which uses names taken
 verbatim from RePec .rdf files — no titles) against this map.
 
+For each member, TWO keys are generated:
+  1. Full clean name  (e.g. "simona lorena comi")
+  2. First + last only (e.g. "simona comi")  — handles cases where the
+     .rdf file omits a middle name that is present in members.csv.
+
 Usage:
     python3 scripts/build_members.py [--csv data/members.csv] [--out data/members.json]
 """
@@ -51,19 +56,22 @@ def name_to_slug(full_name: str) -> str:
     return re.sub(r"(^-|-$)+", "", re.sub(r"[^a-z0-9]+", "-", full_name.lower()))
 
 
+def first_and_last(first_clean: str, last_clean: str) -> str:
+    """Return 'FirstToken LastName', stripping any middle names/initials.
+
+    e.g. "Simona Lorena" + "Comi" -> "Simona Comi"
+         "Stefan C."    + "Wolter" -> "Stefan Wolter"
+    """
+    first_token = first_clean.split()[0] if first_clean.split() else first_clean
+    return f"{first_token} {last_clean}"
+
+
 def build(csv_path: Path) -> dict:
     result: dict = {}
 
     with csv_path.open(encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh)
         for row in reader:
-            section = (row.get("section") or "").strip().lower()
-            # Only index actual members (skip board duplicates to avoid
-            # overwriting with slightly different data, but DO include
-            # board / administration entries that have no "member" duplicate).
-            # Strategy: index every row; later rows for the same normalised
-            # name overwrite earlier ones (member rows come after board rows
-            # in the CSV, so member data wins).
             first = (row.get("first_name") or "").strip()
             last  = (row.get("last_name")  or "").strip()
             url   = (row.get("website")    or "").strip()
@@ -71,12 +79,13 @@ def build(csv_path: Path) -> dict:
             if not first or not last:
                 continue
 
-            # Full name as stored in CSV (with titles)
+            # Full name as stored in CSV (with titles) — used for slug
             full_with_titles = f"{first} {last}"
 
             # Clean first name (titles stripped)
             first_clean = strip_titles(first)
-            # Strip anything after a comma in last_name (e.g. "Virtanen, Chief Research Scientist")
+            # Strip anything after a comma in last_name
+            # (e.g. "Virtanen, Chief Research Scientist" → "Virtanen")
             last_clean  = last.split(",")[0].strip()
             full_clean  = f"{first_clean} {last_clean}"
 
@@ -84,14 +93,24 @@ def build(csv_path: Path) -> dict:
             profile_url = f"profile.html?id={slug}"
 
             entry = {
-                "url":  profile_url,
-                "slug": slug,
-                # keep the external website too, handy for future use
+                "url":     profile_url,
+                "slug":    slug,
                 "website": url,
             }
 
-            key = normalise(full_clean)
-            result[key] = entry
+            # Key 1: full clean name (e.g. "simona lorena comi")
+            key_full = normalise(full_clean)
+            result[key_full] = entry
+
+            # Key 2: first token + last name only (e.g. "simona comi")
+            # Skipped when it would be identical to key_full (no middle name).
+            key_short = normalise(first_and_last(first_clean, last_clean))
+            if key_short != key_full:
+                # Only add if not already claimed by another member
+                # (a genuine "Simona Comi" in the CSV would have key_full == key_short
+                # and win on a later row, which is the correct behaviour).
+                if key_short not in result:
+                    result[key_short] = entry
 
     return result
 
