@@ -173,5 +173,20 @@
     "url": "profile.html?id=dr-andreas-kuhn",
     "slug": "dr-andreas-kuhn",
     "website": "https://www.ehb.swiss/person/kuhn-andreas"
+  },
+  "jérémy hervelin": {
+    "url": "profile.html?id=dr-j-r-my-hervelin",
+    "slug": "dr-j-r-my-hervelin",
+    "website": "https://www.jeremyhervelin.com/"
+  },
+  "maria cattaneo": {
+    "url": "profile.html?id=dr-maria-cattaneo",
+    "slug": "dr-maria-cattaneo",
+    "website": "https://www.skbf-csre.ch/en/sccre/team/maria-cattaneo/"
+  },
+  "christopher jepsen": {
+    "url": "profile.html?id=prof-christopher-jepsen",
+    "slug": "prof-christopher-jepsen",
+    "website": "https://people.ucd.ie/christopher.jepsen"
   }
 }
