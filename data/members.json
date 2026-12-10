@@ -193,5 +193,10 @@
     "url": "profile.html?id=prof-dr-didier-fouarge",
     "slug": "prof-dr-didier-fouarge",
     "website": "https://www.maastrichtuniversity.nl/d-fouarge"
+  },
+  "felix wenzelmann": {
+    "url": "profile.html?id=dr-felix-wenzelmann",
+    "slug": "dr-felix-wenzelmann",
+    "website": "https://www.bibb.de/de/26480_felix_wenzelmann.php"
   }
 }
